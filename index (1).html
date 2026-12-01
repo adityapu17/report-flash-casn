@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Report Flash CASN</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f6fb;--card:#ffffff;--fg:#1b2330;--mut:#667085;--line:#dce3ee;--acc:#0b6b4f;--accfg:#fff;--bub:#dcf3dc;--bubfg:#14301c;--warn:#a65b00;
+color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 "IBM Plex Sans",system-ui,sans-serif}
+.wrap{max-width:1080px;margin:0 auto;padding:20px 16px 40px}
+h1{font-size:22px;margin:0 0 2px;letter-spacing:-.01em}
+.sub{color:var(--mut);margin:0 0 18px;font-size:13px}
+.grid{display:grid;gap:16px;grid-template-columns:1fr}
+@media(min-width:860px){.grid{grid-template-columns:380px 1fr;align-items:start}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px}
+.card h2{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--mut);margin:0 0 10px;font-weight:600}
+.step{margin-bottom:12px}
+.drop{display:block;border:1.5px dashed var(--line);border-radius:8px;padding:14px;cursor:pointer;text-align:center;color:var(--mut);transition:.15s}
+.drop:hover,.drop.on{border-color:var(--acc);color:var(--fg)}
+.drop.ok{border-style:solid;border-color:var(--acc);color:var(--fg)}
+.drop b{display:block;color:var(--fg)}.drop small{font-size:12px}
+.drop input{display:none}
+label.f{display:block;font-size:12px;color:var(--mut);margin:8px 0 3px}
+input[type=text],input[type=date],input[type=datetime-local],select{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--fg);font:inherit}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.chip{font-size:12px;padding:3px 8px;border-radius:99px;border:1px solid var(--line);color:var(--mut)}
+.chip.w{color:var(--warn);border-color:var(--warn)}
+textarea{width:100%;min-height:560px;resize:vertical;border:0;border-radius:12px 12px 12px 3px;padding:14px 16px;background:var(--bub);color:var(--bubfg);font:13.5px/1.55 "IBM Plex Mono",ui-monospace,monospace}
+.bar{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+button{font:inherit;font-weight:600;padding:9px 16px;border-radius:7px;border:1px solid var(--acc);background:var(--acc);color:var(--accfg);cursor:pointer}
+button.g{background:transparent;color:var(--acc)}
+.note{font-size:12px;color:var(--mut);margin-top:10px}
+.tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:6px}
+@media(min-width:620px){.tiles{grid-template-columns:repeat(4,1fr)}}
+.tile{border:1px solid var(--line);border-radius:8px;padding:10px 12px;background:var(--bg)}
+.tile b{display:block;font-size:26px;line-height:1.1;color:var(--warn)}.tile span{font-size:12px;color:var(--mut)}
+h3{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--mut);margin:16px 0 8px;font-weight:600}
+details{border:1px solid var(--line);border-radius:8px;margin-bottom:6px;background:var(--card)}
+summary{display:flex;justify-content:space-between;gap:12px;padding:9px 12px;cursor:pointer;list-style:none;font-size:13.5px}
+summary::-webkit-details-marker{display:none}summary b{color:var(--warn);flex:none}
+details[open] summary{border-bottom:1px solid var(--line)}
+details ul{list-style:none;margin:0;padding:4px 12px 8px}
+details li{display:grid;grid-template-columns:90px 1fr auto;gap:10px;padding:5px 0;font-size:12.5px;border-bottom:1px dashed var(--line)}
+details li:last-child{border:0}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+.tag{font-size:11.5px;padding:1px 8px;border-radius:99px;background:var(--bg);border:1px solid var(--line);align-self:start}
+.ag{position:relative;display:flex;justify-content:space-between;padding:7px 10px;margin-bottom:5px;border-radius:6px;overflow:hidden;font-size:13.5px;border:1px solid var(--line)}
+.ag i{position:absolute;left:0;top:0;bottom:0;background:var(--warn);opacity:.13;z-index:0}.ag span,.ag b{position:relative;z-index:1}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Report Flash CASN</h1>
+<p class="sub">Semua data diproses di browser, tidak dikirim ke mana pun.</p>
+<div class="grid">
+<div>
+ <div class="card step"><h2>1 · Dbase (tiket)</h2>
+  <label class="drop" id="z-db"><input type="file" accept=".xlsx,.xls,.csv"><b>Drop / klik untuk pilih file</b><small id="s-db">.xlsx atau .csv, header sama seperti sheet Dbase</small></label></div>
+ <div class="card step"><h2>2 · Dbase Voice</h2>
+  <label class="drop" id="z-vo"><input type="file" accept=".xlsx,.xls,.csv"><b>Drop / klik untuk pilih file</b><small id="s-vo">.xlsx atau .csv, header sama seperti sheet Dbase Voice</small></label>
+  </div>
+ <div class="card"><h2>3 · Input manual</h2>
+  <div class="row2"><div><label class="f">Lead On Duty</label><input type="text" id="ld"></div><div><label class="f">Total Agent On Duty</label><input type="text" id="ag" placeholder="mis. 14"></div></div>
+  <div class="row2"><div><label class="f">Total antrian Email</label><input type="text" id="qe" placeholder="mis. 12"></div>
+  <div><label class="f">Total antrian WhatsApp</label><input type="text" id="qw" placeholder="mis. 8"></div></div>
+  <div class="row2"><div><label class="f">Tanggal laporan</label><input type="date" id="dt"></div>
+  <div><label class="f">Interval s/d</label><select id="iv"><option value="auto">Auto (jam sekarang)</option><option>01:00</option><option>02:00</option><option>03:00</option><option>04:00</option><option>05:00</option><option>06:00</option><option>07:00</option><option>08:00</option><option>09:00</option><option>10:00</option><option>11:00</option><option>12:00</option><option>13:00</option><option>14:00</option><option>15:00</option><option>16:00</option><option>17:00</option><option>18:00</option><option>19:00</option><option>20:00</option><option>21:00</option><option>22:00</option><option>23:00</option><option>24:00</option></select></div></div>
+  <label class="f">Acuan waktu SLA (kosong = sekarang)</label><input type="datetime-local" id="now">
+ </div>
+</div>
+<div class="card">
+ <h2>Hasil · Report Flash</h2>
+ <div class="chips" id="chips"></div>
+ <textarea id="out" spellcheck="false" placeholder="Upload Dbase dulu…"></textarea>
+ <div class="bar"><button id="cp">Salin</button><button class="g" id="rf">Hitung ulang (waktu sekarang)</button></div>
+ <div class="note" id="msg"></div>
+</div>
+</div>
+<div class="card" style="margin-top:16px"><h2>Detail tiket · Pending / Warning / Breach</h2><textarea id="det" spellcheck="false" style="min-height:240px" placeholder="Detail tiket muncul setelah Dbase diupload…"></textarea><div class="bar"><button id="cp2">Salin</button></div></div>
+<div class="card" style="margin-top:16px"><h2>Anomali kategori · detailSubCategory CASN tapi customer category bukan CASN</h2><div id="an"></div></div>
+<footer style="text-align:center;color:var(--mut);font-size:12px;padding:24px 0 4px">© Vibecoded - Gabel 2026</footer>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script>
+const CA=["Informasi - E-Meterai - CASN-Informasi seputar E-Meterai SSCASN", "Informasi - E-Meterai - CASN METEL-Tanya Progress", "Informasi - E-Meterai - CASN METEL-Panduan pembelian e-Meterai", "Informasi - E-Meterai - CASN METEL-Panduan penggunaan e-Meterai", "Informasi - E-Meterai - CASN METEL-Informasi terkait Formasi SSCASN", "Informasi - E-Meterai - CASN METEL-Kelengkapan dokumen pendaftaran SSCASN", "Informasi - E-Meterai - CASN METEL-Informasi seputar E-Meterai SSCASN", "Informasi - E-Meterai - CASN METEL-Panduan Registrasi SSCASN", "Informasi - E-Meterai - CASN-Panduan penggunaan e-Meterai", "Informasi - E-Meterai - CASN-Panduan pembelian e-Meterai", "Informasi - E-Meterai - CASN-Tanya Progress", "Keluhan - E-Meterai - CASN METEL-Informasi terkait Formasi SSCASN", "Keluhan - E-Meterai - CASN-Informasi seputar E-Meterai SSCASN", "Informasi - E-Meterai - CASN METEL-Failed Upload Document PDF", "Informasi - E-Meterai - CASN-Pembayaran berhasil, kuota tidak bertambah", "Informasi - E-Meterai - CASN-Pembubuhan Gagal, Kuota berkurang", "Informasi - E-Meterai - CASN METEL-Pembubuhan Gagal, Kuota berkurang", "Informasi - E-Meterai - CASN-Failed Login E-Meterai", "Informasi - E-Meterai - CASN-Link Verifikasi tidak terkirim ke email", "Informasi - E-Meterai - CASN-Error Link Verifikasi Email", "Informasi - E-Meterai - CASN-Informasi terkait Formasi SSCASN", "Informasi - E-Meterai - CASN-Failed Upload Document PDF", "Informasi - E-Meterai - CASN-Pembelian kuota gagal", "Informasi - E-Meterai - CASN-Posisi e-Meterai tidak sesuai", "Informasi - E-Meterai - CASN-Error Kuota", "Informasi - E-Meterai - CASN-Gagal aktivasi akun e-Meterai", "Informasi - E-Meterai - CASN-Tidak bisa Reset Password", "Informasi - E-Meterai - CASN-Error PDF Validation pada website BKN", "Informasi - E-Meterai - CASN METEL-Cara menghapus dokumen yang sudah diunggah pada web SSCASN", "Informasi - E-Meterai - CASN METEL-Link Verifikasi tidak terkirim ke email", "Informasi - E-Meterai - CASN METEL-Error Download File", "Informasi - E-Meterai - CASN METEL-Pembelian kuota gagal", "Informasi - E-Meterai - CASN METEL-Posisi e-Meterai tidak sesuai", "Informasi - E-Meterai - CASN METEL-E-Meterai tidak muncul di dokumen", "Informasi - E-Meterai - CASN METEL-Error Link Verifikasi Email", "Informasi - E-Meterai - CASN METEL-Tidak bisa Reset Password", "Informasi - E-Meterai - CASN METEL-Pembubuhan gagal, kuota tidak berkurang", "Informasi - E-Meterai - CASN METEL-Error PDF Validation pada website BKN", "Informasi - E-Meterai - CASN METEL-Gagal Upload dokumen pada portal BKN", "Keluhan - E-Meterai - CASN METEL-Tidak bisa Reset Password", "Keluhan - E-Meterai - CASN METEL-Proses stamping lambat", "Keluhan - E-Meterai - CASN METEL-Pembayaran berhasil, kuota tidak bertambah", "Keluhan - E-Meterai - CASN METEL-Error Download File", "Keluhan - E-Meterai - CASN-Tidak bisa Reset Password", "Keluhan - E-Meterai - CASN METEL-Pembubuhan Gagal, Kuota berkurang", "Keluhan - E-Meterai - CASN METEL-Pembelian kuota gagal", "Keluhan - E-Meterai - CASN METEL-Posisi e-Meterai tidak sesuai", "Keluhan - E-Meterai - CASN METEL-Pembubuhan Gagal", "Keluhan - E-Meterai - CASN METEL-Failed Login E-Meterai", "Keluhan - E-Meterai - CASN-Pembubuhan Gagal, Kuota berkurang", "Keluhan - E-Meterai - CASN METEL-Error Kuota", "Keluhan - E-Meterai - CASN-Pembubuhan gagal, kuota tidak berkurang", "Keluhan - E-Meterai - CASN METEL-E-Meterai tidak muncul di dokumen", "Keluhan - E-Meterai - CASN-E-Meterai tidak muncul di dokumen", "Keluhan - E-Meterai - CASN-Pembayaran berhasil, kuota tidak bertambah", "Keluhan - E-Meterai - CASN METEL-Failed Upload Document PDF", "Keluhan - E-Meterai - CASN-Posisi e-Meterai tidak sesuai", "Keluhan - E-Meterai - CASN-Failed Login E-Meterai", "Keluhan - E-Meterai - CASN-Proses stamping lambat", "Keluhan - E-Meterai - CASN-Error Registrasi E-Meterai", "Keluhan - E-Meterai - CASN-Link Verifikasi tidak terkirim ke email", "Keluhan - E-Meterai - CASN-Error Download File", "Keluhan - E-Meterai - CASN-Failed Upload Document PDF", "Keluhan - E-Meterai - CASN-Error Link Verifikasi Email", "Keluhan - E-Meterai - CASN-Failed Login meterai.elekronik.co.id (Via Portal BKN)", "Keluhan - E-Meterai - CASN-Failed Login Meterai elektronik (Via Portal BKN)", "Keluhan - E-Meterai - CASN-Gagal aktivasi akun e-Meterai", "Keluhan - E-Meterai - CASN-Error Kuota", "Keluhan - E-Meterai - CASN-Pembelian kuota gagal", "Keluhan - E-Meterai - CASN METEL-Informasi terkait Formasi SSCASN", "Keluhan - E-Meterai - CASN-Informasi seputar E-Meterai SSCASN", "Keluhan - E-Meterai - CASN METEL-Error Registrasi E-Meterai", "Keluhan - E-Meterai - CASN-Panduan Registrasi SSCASN", "Keluhan - E-Meterai - CASN-Kelengkapan dokumen pendaftaran SSCASN", "Keluhan - E-Meterai - CASN-Pengembalian Kuota (Button bubuhkan ulang sudah hilang)", "Keluhan - E-Meterai - CASN-Error PDF Validation pada website BKN", "Keluhan - E-Meterai - CASN METEL-Portal meterai-elektronik.com tidak bisa diakses", "Keluhan - E-Meterai - CASN METEL-Error PDF Validation pada website BKN", "Keluhan - E-Meterai - CASN METEL-Gagal aktivasi akun e-Meterai", "Permintaan - E-Meterai - CASN METEL-Pengembalian Dana", "Permintaan - E-Meterai - CASN METEL-Pengembalian Kuota", "Permintaan - E-Meterai - CASN-Pengembalian Kuota (Button bubuhkan ulang sudah hilang)", "Permintaan - E-Meterai - CASN METEL-Failed Login E-Meterai", "Permintaan - E-Meterai - CASN-Cara menghapus dokumen yang sudah diunggah pada web SSCASN", "Permintaan - Perisai - CASN METEL-Gagal aktivasi akun e-Meterai", "Permintaan - E-Meterai - CASN-Pengembalian Kuota"];
+const $=id=>document.getElementById(id),S={db:[],vo:[]};
+const lc=v=>String(v??"").trim().toLowerCase();
+const ser=(y,mo,d,h=0,mi=0,s=0)=>Date.UTC(y,mo-1,d,h,mi,s)/864e5+25569;
+function toSerial(v){
+ if(typeof v==="number")return v;
+ if(v instanceof Date)return ser(v.getFullYear(),v.getMonth()+1,v.getDate(),v.getHours(),v.getMinutes(),v.getSeconds());
+ const t=String(v??"").trim();if(!t)return null;
+ if(/^\d{4,6}(\.\d+)?$/.test(t))return +t;
+ let m=t.match(/^(\d{4})-(\d{2})-(\d{2})(?:[ T](\d{1,2}):(\d{2})(?::(\d{2}))?)?/);
+ if(m)return ser(+m[1],+m[2],+m[3],+(m[4]||0),+(m[5]||0),+(m[6]||0));
+ m=t.match(/^(\d{1,2})[\/-](\d{1,2})[\/-](\d{4})(?:[ T](\d{1,2}):(\d{2})(?::(\d{2}))?)?/);
+ if(m)return ser(+m[3],+m[2],+m[1],+(m[4]||0),+(m[5]||0),+(m[6]||0));
+ return null;
+}
+const q=v=>typeof v==="string"?v.replace(/^['’‘`]+|['’‘`]+$/g,"").trim():v;
+const rows=ws=>XLSX.utils.sheet_to_json(ws,{raw:true,defval:""}).map(r=>{const o={};for(const k in r)o[lc(q(k))]=q(r[k]);return o});
+async function load(file,kind){
+ try{
+  const wb=XLSX.read(await file.arrayBuffer(),{type:"array"});
+  const find=re=>{const n=wb.SheetNames.find(x=>re.test(x));return n?wb.Sheets[n]:null};
+  const dbS=find(/^dbase$/i),voS=find(/voice/i);
+  const first=wb.Sheets[wb.SheetNames.find(n=>!/voice/i.test(n))||wb.SheetNames[0]];
+  if(kind==="db"){S.db=rows(dbS||first);if(voS&&!S.vo.length)S.vo=rows(voS)}
+  else{S.vo=rows(voS||wb.Sheets[wb.SheetNames[0]]);if(dbS&&!S.db.length)S.db=rows(dbS)}
+  $("msg").textContent="";
+ }catch(e){$("msg").textContent="Gagal baca file: "+e.message}
+ render();
+}
+for(const [id,kind] of [["z-db","db"],["z-vo","vo"]]){
+ const z=$(id),inp=z.querySelector("input");
+ inp.onchange=()=>inp.files[0]&&load(inp.files[0],kind);
+ z.ondragover=e=>{e.preventDefault();z.classList.add("on")};
+ z.ondragleave=()=>z.classList.remove("on");
+ z.ondrop=e=>{e.preventDefault();z.classList.remove("on");e.dataTransfer.files[0]&&load(e.dataTransfer.files[0],kind)};
+}
+const TG={low:48,medium:24,high:12,critical:8};
+const MON=["Jan","Feb","Mar","Apr","Mei","Jun","Jul","Agu","Sep","Okt","Nov","Des"];
+function interval(){
+ const v=$("iv").value;if(v!=="auto")return v;
+ return String(Math.max(1,new Date().getHours())).padStart(2,"0")+":00";
+}
+function render(){
+ const db=S.db.filter(r=>String(r.ticket_id??"")!==""&&lc(r.channel_name)!=="manual"),vo=S.vo.filter(r=>lc(r.event)!=="");
+ const [y,m,dd]=($("dt").value||"").split("-").map(Number);
+ const day=y?Math.floor(ser(y,m,dd)):null,tgl=y?`${String(dd).padStart(2,"0")} ${MON[m-1]} ${y}`:"";
+ const now=$("now").value?toSerial($("now").value):toSerial(new Date());
+ const inDay=v=>{const t=toSerial(v);return day!=null&&t!=null&&t>=day&&t<day+1};
+ const cat=r=>lc(r.ticket_customer_category)==="casn",man=r=>lc(r.channel_name)==="manual",st=r=>lc(r.ticket_status_name);
+ const esc=r=>lc(r.is_escalated)==="escalated";
+ const base=db.filter(r=>cat(r)&&!man(r)),N=base.length,dayR=base.filter(r=>inDay(r.date_start_interaction));
+ const F=dayR.filter(r=>lc(r.is_escalated)==="not escalated"),E=dayR.filter(esc),H=F.length+E.length;
+ const dv=r=>[r.date_start_interaction,r.date_origin_interaction,r.date_created_at,r.date_open].find(v=>toSerial(v)!=null),isV=r=>cat(r)&&lc(r.channel_name).includes("voice");
+ const voiceN=db.filter(r=>isV(r)&&inDay(dv(r))).length,voiceAll=db.filter(isV).length;
+ const pc=n=>(H?n/H*100:0).toFixed(2)+"%";
+ const vc=(...e)=>vo.filter(r=>e.includes(lc(r.event))&&inDay(r.datetime)).length;
+ const ch=c=>db.filter(r=>cat(r)&&lc(r.channel_name)===c&&inDay(r.date_start_interaction)).length;
+ const by=r=>`${r.maincategory??""} - ${r.subcategory??""} - ${r.detailsubcategory??""}`;
+ const cnt={};db.filter(r=>cat(r)&&inDay(r.date_start_interaction)).forEach(r=>{const k=lc(by(r));cnt[k]=(cnt[k]||0)+1});
+ const top=CA.map((c,i)=>({c,n:cnt[lc(c)]||0,i})).sort((a,b)=>b.n-a.n||a.i-b.i).slice(0,5);
+ const cd=r=>{if(!["open","on progress","pending","re open"].includes(st(r)))return null;const t=toSerial(r.date_open),g=TG[lc(r.priority_name)];return t==null||!g?null:(now-t)*24/g};
+ const ce=r=>{const t=toSerial(r.date_open);if(String(r.date_open??"")===""||t==null||!["open","on progress","pending","reopen"].includes(st(r)))return"-";return Math.round((now-t)*2400)/100};
+ const pt=r=>{const b=toSerial(r.date_pending);return st(r)==="pending"&&b!=null?Math.round((now-b)*2400)/100:"-"};
+ const CE=db.filter(r=>cat(r)&&esc(r));
+ const pend=CE.filter(r=>st(r)==="pending"),pendL=pend.filter(r=>!man(r));
+ const wc=CE.map(r=>({r,s:cd(r)})).filter(x=>x.s!==null);
+ const warn=wc.filter(x=>x.s>=.65&&x.s<=.7),br=wc.filter(x=>x.s>1);
+ const done=CE.filter(r=>!man(r)&&["resolved","close"].includes(st(r)));
+ const same=done.filter(r=>{const a=toSerial(r.date_open),b=toSerial(r.date_resolved);return a!=null&&b!=null&&Math.floor(a)===Math.floor(b)});
+ const d=n=>n||"-",lst=(a,f)=>a.length?a.slice(0,5).map(f):["-"];
+ const L=[`*Report Helpdesk CASN - ${tgl}*`,`Interval: 00:00 - ${interval()} WIB`,`Lead On Duty: ${$("ld").value.trim()}`,`Total Agent On Duty: ${$("ag").value.trim()}`,"",
+ "*Total Antrian All Interaksi:*",`Email : ${$("qe").value.trim()}`,`Whatsapp : ${$("qw").value.trim()}`,"",
+ "*Interaksi Masuk & Ditangani (CASN)*",
+ `- Sudah Ditangani: ${H} (FCR: ${F.length} [${pc(F.length)}] | Dieskalasi / N-FCR: ${E.length} [${pc(E.length)}])`,"",
+ "*Rincian Channel CASN*",
+ `- Voice(call offered): Answered ${voiceN} | Abandon 0`,
+ `- Nonvoice Terpickup: Email ${ch("email")} | WhatsApp ${ch("whatsapp")}`,"",
+ "*Top Case Interaksi CASN*",
+ ...top.map((t,i)=>`${i+1}. ${t.c} | ${t.n} | ${N?Math.round(t.n/N*100):0}%`),"",
+ "*Summary*",`- Total Interaksi Pada hari yang sama : ${dayR.length}`,`- Total Interaksi selama event CASN: ${N}`,`- Total Tiket pada hari yang sama : ${E.length}`,`- Total Ticket selama event CASN: ${CE.length}`,"","*Status Ticket CASN*",
+ `- Status issue pending: ${d(pend.length)}`,...lst(pendL,r=>`- ${r.ticket_id} | ${by(r)} | Pending time : ${pt(r)} hours | ${r.created_by_name} | Unit Solver : ${r.unit_name??""}`),"",
+ `*Status issue warning 65-70% SLA: ${d(warn.length)}*`,...lst(warn.filter(x=>!man(x.r)),x=>{const c=ce(x.r);return`- ${x.r.ticket_id} | ${by(x.r)} | Outstanding : ${typeof c==="number"?c.toFixed(2):c} hours | ${x.r.created_by_name} | Unit Solver : ${x.r.unit_name??""}`}),"",
+ `*Status issue breach: ${d(br.length)}*`,...lst(br.filter(x=>!man(x.r)),x=>`- ${x.r.ticket_id} | ${by(x.r)} | Outstanding : ${ce(x.r)} hours | ${x.r.created_by_name} | Unit Solver : ${x.r.unit_name??""}`),"",
+ `*Status issue solved pada hari yg sama: ${d(same.length)}*`,
+ `*Status issue solved selama event CASN: ${d(done.length)}*`];
+ const clean=a=>{const o=[];for(let s of a.map(x=>String(x).replace(/[\r\n]+/g," "))){s=s.replace(/[\u00a0\u2000-\u200b\t]/g," ").replace(/ {2,}/g," ").trimEnd();if(s===""&&(!o.length||o[o.length-1]===""))continue;o.push(s)}while(o.length&&o[o.length-1]==="")o.pop();return o.join("\n")};
+ $("out").value=db.length?clean(L):"";
+ const grp=(t,a)=>[`*${t}: ${a.length}*`,...(a.length?a.map(r=>{const c=ce(r);return`- ${r.ticket_id} | ${r.subject??""} | Outstanding : ${typeof c==="number"?c.toFixed(2):c} hours | Unit Solver : ${r.unit_name??""}`}):["-"]),""];
+ $("det").value=db.length?clean([...grp("Pending",pend),...grp("Warning 65-70% SLA",warn.map(x=>x.r)),...grp("Breach",br.map(x=>x.r))]):"";
+
+ const mis=db.filter(r=>/casn/i.test(String(r.detailsubcategory??""))&&!cat(r)),misD=mis.filter(r=>inDay(r.date_start_interaction));
+ const xe=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+ const grpBy=(a,f)=>{const m=new Map();a.forEach(r=>{const k=f(r)||"(kosong)";if(!m.has(k))m.set(k,[]);m.get(k).push(r)});return [...m].sort((x,y)=>y[1].length-x[1].length)};
+ const cats=grpBy(mis,r=>String(r.detailsubcategory).trim()),ags=grpBy(mis,r=>String(r.created_by_name??"").trim());
+ const tile=(n,l)=>`<div class="tile"><b>${n}</b><span>${l}</span></div>`;
+ $("an").innerHTML=!db.length?'<div class="note">Muncul setelah Dbase diupload\u2026</div>':!mis.length?'<div class="note">Tidak ada anomali \u2713</div>':
+  `<div class="tiles">${tile(mis.length,"interaksi anomali")}${tile(mis.filter(esc).length,"tiket anomali")}${tile(misD.length,"interaksi hari ini")}${tile(misD.filter(esc).length,"tiket hari ini")}</div>`+
+  `<h3>Kategori anomali (terbanyak di atas, klik untuk detail)</h3>`+cats.map(([k,a])=>`<details><summary><span>${xe(k)}</span><b>${a.length}</b></summary><ul>${a.map(r=>`<li><span class="mono">${xe(r.ticket_id)}</span><span>${xe(r.detailsubcategory)}</span><span class="tag">${xe(r.ticket_customer_category)}</span></li>`).join("")}</ul></details>`).join("")+
+  `<h3>Agent terbanyak salah input</h3>`+ags.slice(0,5).map(([k,a],i)=>`<div class="ag"><span>${i+1}. ${xe(k)}</span><i style="width:${Math.round(a.length/ags[0][1].length*100)}%"></i><b>${a.length}</b></div>`).join("");
+ $("s-db").textContent=S.db.length?`${db.length} tiket dimuat`:".xlsx atau .csv, header sama seperti sheet Dbase";
+ $("s-vo").textContent=S.vo.length?`${vo.length} baris call dimuat`:".xlsx atau .csv, header sama seperti sheet Dbase Voice";
+ $("z-db").classList.toggle("ok",!!S.db.length);$("z-vo").classList.toggle("ok",!!S.vo.length);
+ const c=[`Dbase: ${db.length} baris (Manual dikecualikan)`,`CASN (non-Manual): ${N}`,`Hari ini: ${dayR.length}`,`Voice CASN: ${voiceAll} (hari ini ${voiceN})`];
+ $("chips").innerHTML=c.map(t=>`<span class="chip">${t}</span>`).join("")+(db.length&&!N?'<span class="chip w">Tidak ada baris ticket_customer_category = CASN</span>':"");
+}
+const t=new Date();$("dt").value=`${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,"0")}-${String(t.getDate()).padStart(2,"0")}`;
+["qe","qw","ld","ag","dt","iv","now"].forEach(i=>$(i).addEventListener("input",render));
+$("rf").onclick=()=>{$("now").value="";const n=new Date();$("dt").value=`${n.getFullYear()}-${String(n.getMonth()+1).padStart(2,"0")}-${String(n.getDate()).padStart(2,"0")}`;render()};
+$("cp").onclick=async()=>{const o=$("out");try{await navigator.clipboard.writeText(o.value)}catch(e){o.select();document.execCommand("copy")}$("cp").textContent="Tersalin ✓";setTimeout(()=>$("cp").textContent="Salin",1500)};
+$("cp2").onclick=async()=>{const o=$("det");try{await navigator.clipboard.writeText(o.value)}catch(e){o.select();document.execCommand("copy")}$("cp2").textContent="Tersalin ✓";setTimeout(()=>$("cp2").textContent="Salin",1500)};
+render();
+</script>
+</body>
+</html>
